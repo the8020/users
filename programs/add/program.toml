@@ -1,3 +1,6 @@
 schema = 1
 description = "Add an enabled user"
 discoverable = false
+
+[scaling]
+concurrency_per_worker = 1

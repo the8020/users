@@ -1,3 +1,6 @@
 schema = 1
 description = "Authenticate native transport credentials"
 discoverable = false
+
+[scaling]
+concurrency_per_worker = 1

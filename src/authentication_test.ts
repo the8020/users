@@ -665,10 +665,27 @@ Deno.test("users own login, session eligibility, revocation, and stale-cookie lo
       "alice",
     );
 
+    const expired = await users.login(request, {
+      username: "alice",
+      password: "updated password",
+    });
+    database.exec(
+      "UPDATE the8020__users__sessions SET expiresAt = '2000-01-01T00:00:00Z' WHERE username = 'alice'",
+    );
+    assertEquals(
+      await users.validateSession(tokens.get(expired.token!)!),
+      undefined,
+    );
     const third = await users.login(request, {
       username: "alice",
       password: "updated password",
     });
+    const { default: cleanup } = await import(
+      "../programs/sessions-cleanup/program.ts"
+    );
+    assertEquals(await cleanup(), { removed_count: 1 });
+    assertEquals(await cleanup(), { removed_count: 0 });
+    assert(await users.validateSession(tokens.get(third.token!)!));
     const validRequest = new Request(request.url, {
       headers: { cookie: `the8020_auth_sys-aaaaaaaaaa=${third.token}` },
     });

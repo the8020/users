@@ -1,3 +1,6 @@
 schema = 1
 description = "Reset all passwords with a recovery account"
 discoverable = false
+
+[scaling]
+concurrency_per_worker = 1

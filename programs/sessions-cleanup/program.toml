@@ -1,3 +1,8 @@
 schema = 1
 description = "Remove expired authentication sessions"
 discoverable = false
+
+[scaling]
+concurrency_per_worker = 1
+maximum_workers = 1
+worker_keep_alive = "90s"

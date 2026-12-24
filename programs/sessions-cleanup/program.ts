@@ -1,5 +1,10 @@
-import { cleanupSessions } from "../../src/admin.ts";
+import Sessions from "../../tables/sessions.ts";
 
-export default function cleanupAuthenticationSessions() {
-  return cleanupSessions();
+export default async function cleanupAuthenticationSessions() {
+  const result = await Sessions.delete().where(
+    Sessions.expiresAt,
+    "<=",
+    new Date(),
+  ).executeTakeFirst();
+  return { removed_count: Number(result.numDeletedRows) };
 }

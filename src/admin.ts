@@ -501,12 +501,3 @@ export async function revokeUserSessions(username: string) {
   ).executeTakeFirst();
   return { revoked_count: Number(result.numDeletedRows) };
 }
-
-export async function cleanupSessions() {
-  const result = await Sessions.delete().where(
-    Sessions.expiresAt,
-    "<=",
-    new Date(),
-  ).executeTakeFirst();
-  return { removed_count: Number(result.numDeletedRows) };
-}

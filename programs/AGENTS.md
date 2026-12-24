@@ -12,6 +12,11 @@ Parent DOX: [users DOX](../AGENTS.md).
 
 # Local Contracts
 
+- `authenticate`, `add`, `set-password`, and `reset-passwords` use one slot with
+  no idle retention to keep credential handling in fresh Workers.
+- `sessions-cleanup` deletes expired rows through the sessions table directly,
+  without loading account administration on each minute event. It requests 90
+  idle seconds and a single local slot; compute the cutoff on every call.
 - Preserve raw command arguments and stable intentional command error codes.
 - Use execution-scoped secure input for passwords and the existing ordinary job
   path for SSH/console authentication.
