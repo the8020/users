@@ -86,6 +86,8 @@
     "user.changes_when_existing_sign_ins_are_invalidated": "Endres når eksisterende pålogginger ugyldiggjøres. Bare pålogginger med gjeldende versjon forblir gyldige.",
     "user.password": "Passord",
     "user.enter_a_password_for_this_account_leave": "Angi et passord for kontoen. La feltet stå tomt for å opprette en konto uten passordpålogging.",
+    "user.current_password": "Nåværende passord",
+    "errors.incorrect_current_password": "Nåværende passord er feil.",
     "user.new_password": "Nytt passord",
     "user.enter_the_replacement_password_saving_it_signs": "Angi det nye passordet. Lagring avslutter eksisterende pålogginger.",
     "user.repeat_password": "Gjenta passord",

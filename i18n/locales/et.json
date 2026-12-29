@@ -86,6 +86,8 @@
     "user.changes_when_existing_sign_ins_are_invalidated": "Muutub, kui olemasolevad sisselogimised tühistatakse. Kehtima jäävad ainult praeguse versiooniga sisselogimised.",
     "user.password": "Parool",
     "user.enter_a_password_for_this_account_leave": "Sisesta konto parool. Jäta tühjaks, et luua konto ilma parooliga sisselogimiseta.",
+    "user.current_password": "Praegune parool",
+    "errors.incorrect_current_password": "Praegune parool on vale.",
     "user.new_password": "Uus parool",
     "user.enter_the_replacement_password_saving_it_signs": "Sisesta asendusparool. Salvestamine lõpetab olemasolevad sisselogimised.",
     "user.repeat_password": "Korda parooli",

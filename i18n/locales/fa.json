@@ -86,6 +86,8 @@
     "user.changes_when_existing_sign_ins_are_invalidated": "هنگام بی‌اعتبار شدن ورودهای فعلی تغییر می‌کند. فقط ورودهای دارای نسخهٔ فعلی معتبر می‌مانند.",
     "user.password": "گذرواژه",
     "user.enter_a_password_for_this_account_leave": "برای این حساب گذرواژه وارد کنید. برای ایجاد حساب بدون ورود با گذرواژه خالی بگذارید.",
+    "user.current_password": "گذرواژه فعلی",
+    "errors.incorrect_current_password": "گذرواژه فعلی نادرست است.",
     "user.new_password": "گذرواژهٔ جدید",
     "user.enter_the_replacement_password_saving_it_signs": "گذرواژهٔ جایگزین را وارد کنید. ذخیرهٔ آن ورودهای فعلی را پایان می‌دهد.",
     "user.repeat_password": "تکرار گذرواژه",

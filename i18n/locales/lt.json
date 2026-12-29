@@ -86,6 +86,8 @@
     "user.changes_when_existing_sign_ins_are_invalidated": "Keičiasi panaikinus esamų prisijungimų galiojimą. Galioja tik dabartinės versijos prisijungimai.",
     "user.password": "Slaptažodis",
     "user.enter_a_password_for_this_account_leave": "Įveskite šios paskyros slaptažodį. Palikite tuščią, kad sukurtumėte paskyrą be prisijungimo slaptažodžiu.",
+    "user.current_password": "Dabartinis slaptažodis",
+    "errors.incorrect_current_password": "Dabartinis slaptažodis neteisingas.",
     "user.new_password": "Naujas slaptažodis",
     "user.enter_the_replacement_password_saving_it_signs": "Įveskite naują slaptažodį. Jį išsaugojus užbaigiami esami prisijungimai.",
     "user.repeat_password": "Pakartokite slaptažodį",

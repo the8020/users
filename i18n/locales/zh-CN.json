@@ -86,6 +86,8 @@
     "user.changes_when_existing_sign_ins_are_invalidated": "使现有登录失效时会更改。只有当前版本的登录保持有效。",
     "user.password": "密码",
     "user.enter_a_password_for_this_account_leave": "输入此账户的密码。留空将创建无法通过密码登录的账户。",
+    "user.current_password": "当前密码",
+    "errors.incorrect_current_password": "当前密码不正确。",
     "user.new_password": "新密码",
     "user.enter_the_replacement_password_saving_it_signs": "输入替换密码。保存后会注销现有登录。",
     "user.repeat_password": "重复密码",

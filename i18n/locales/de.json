@@ -86,6 +86,8 @@
     "user.changes_when_existing_sign_ins_are_invalidated": "Ändert sich, wenn bestehende Anmeldungen ungültig gemacht werden. Nur Anmeldungen mit der aktuellen Version bleiben gültig.",
     "user.password": "Passwort",
     "user.enter_a_password_for_this_account_leave": "Geben Sie ein Passwort für dieses Konto ein. Leer lassen, um ein Konto ohne Passwortanmeldung zu erstellen.",
+    "user.current_password": "Aktuelles Passwort",
+    "errors.incorrect_current_password": "Das aktuelle Passwort ist falsch.",
     "user.new_password": "Neues Passwort",
     "user.enter_the_replacement_password_saving_it_signs": "Geben Sie das neue Passwort ein. Speichern beendet bestehende Anmeldungen.",
     "user.repeat_password": "Passwort wiederholen",

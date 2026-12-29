@@ -86,6 +86,8 @@
     "user.changes_when_existing_sign_ins_are_invalidated": "Променя се при обезсилване на текущите влизания. Валидни остават само влизанията с текущата версия.",
     "user.password": "Парола",
     "user.enter_a_password_for_this_account_leave": "Въведете парола за този акаунт. Оставете празно, за да създадете акаунт без вход с парола.",
+    "user.current_password": "Текуща парола",
+    "errors.incorrect_current_password": "Текущата парола е неправилна.",
     "user.new_password": "Нова парола",
     "user.enter_the_replacement_password_saving_it_signs": "Въведете новата парола. Запазването ѝ прекратява текущите влизания.",
     "user.repeat_password": "Повторете паролата",

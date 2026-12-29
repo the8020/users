@@ -86,6 +86,8 @@
     "user.changes_when_existing_sign_ins_are_invalidated": "Меняется при аннулировании существующих входов. Действительны только входы с текущей версией.",
     "user.password": "Пароль",
     "user.enter_a_password_for_this_account_leave": "Введите пароль для учётной записи. Оставьте пустым, чтобы создать запись без входа по паролю.",
+    "user.current_password": "Текущий пароль",
+    "errors.incorrect_current_password": "Неверный текущий пароль.",
     "user.new_password": "Новый пароль",
     "user.enter_the_replacement_password_saving_it_signs": "Введите новый пароль. Его сохранение завершает существующие входы.",
     "user.repeat_password": "Повторите пароль",

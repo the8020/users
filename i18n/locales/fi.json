@@ -86,6 +86,8 @@
     "user.changes_when_existing_sign_ins_are_invalidated": "Muuttuu, kun nykyiset kirjautumiset mitätöidään. Vain nykyistä versiota käyttävät kirjautumiset pysyvät voimassa.",
     "user.password": "Salasana",
     "user.enter_a_password_for_this_account_leave": "Anna tilin salasana. Jätä tyhjäksi luodaksesi tilin ilman salasanakirjautumista.",
+    "user.current_password": "Nykyinen salasana",
+    "errors.incorrect_current_password": "Nykyinen salasana on väärä.",
     "user.new_password": "Uusi salasana",
     "user.enter_the_replacement_password_saving_it_signs": "Anna korvaava salasana. Sen tallentaminen päättää nykyiset kirjautumiset.",
     "user.repeat_password": "Toista salasana",

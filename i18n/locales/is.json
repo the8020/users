@@ -86,6 +86,8 @@
     "user.changes_when_existing_sign_ins_are_invalidated": "Breytist þegar núverandi innskráningar eru ógiltar. Aðeins innskráningar með núverandi útgáfu halda gildi.",
     "user.password": "Lykilorð",
     "user.enter_a_password_for_this_account_leave": "Sláðu inn lykilorð fyrir reikninginn. Hafðu autt til að búa til reikning án lykilorðsinnskráningar.",
+    "user.current_password": "Núverandi lykilorð",
+    "errors.incorrect_current_password": "Núverandi lykilorð er rangt.",
     "user.new_password": "Nýtt lykilorð",
     "user.enter_the_replacement_password_saving_it_signs": "Sláðu inn nýja lykilorðið. Vistun þess lýkur núverandi innskráningum.",
     "user.repeat_password": "Endurtaka lykilorð",

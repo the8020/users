@@ -86,6 +86,8 @@
     "user.changes_when_existing_sign_ins_are_invalidated": "Mijenja se pri poništavanju postojećih prijava. Valjane ostaju samo prijave s trenutačnom verzijom.",
     "user.password": "Lozinka",
     "user.enter_a_password_for_this_account_leave": "Unesite lozinku za ovaj račun. Ostavite prazno za račun bez prijave lozinkom.",
+    "user.current_password": "Trenutačna lozinka",
+    "errors.incorrect_current_password": "Trenutačna lozinka nije ispravna.",
     "user.new_password": "Nova lozinka",
     "user.enter_the_replacement_password_saving_it_signs": "Unesite novu lozinku. Spremanje prekida postojeće prijave.",
     "user.repeat_password": "Ponovite lozinku",

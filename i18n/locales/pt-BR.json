@@ -86,6 +86,8 @@
     "user.changes_when_existing_sign_ins_are_invalidated": "Muda quando as autenticações existentes são invalidadas. Apenas as autenticações com a versão atual permanecem válidas.",
     "user.password": "Senha",
     "user.enter_a_password_for_this_account_leave": "Insira uma senha para esta conta. Deixe vazio para criar uma conta sem autenticação por senha.",
+    "user.current_password": "Senha atual",
+    "errors.incorrect_current_password": "A senha atual está incorreta.",
     "user.new_password": "Nova senha",
     "user.enter_the_replacement_password_saving_it_signs": "Insira a senha de substituição. Salvá-la termina as autenticações existentes.",
     "user.repeat_password": "Repetir senha",

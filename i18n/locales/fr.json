@@ -86,6 +86,8 @@
     "user.changes_when_existing_sign_ins_are_invalidated": "Change lors de l’invalidation des connexions existantes. Seules les connexions ayant la version actuelle restent valides.",
     "user.password": "Mot de passe",
     "user.enter_a_password_for_this_account_leave": "Saisissez un mot de passe pour ce compte. Laissez vide pour créer un compte sans connexion par mot de passe.",
+    "user.current_password": "Mot de passe actuel",
+    "errors.incorrect_current_password": "Le mot de passe actuel est incorrect.",
     "user.new_password": "Nouveau mot de passe",
     "user.enter_the_replacement_password_saving_it_signs": "Saisissez le mot de passe de remplacement. Son enregistrement met fin aux connexions existantes.",
     "user.repeat_password": "Répéter le mot de passe",

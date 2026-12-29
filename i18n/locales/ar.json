@@ -86,6 +86,8 @@
     "user.changes_when_existing_sign_ins_are_invalidated": "يتغير عند إبطال تسجيلات الدخول الحالية. تبقى التسجيلات ذات الإصدار الحالي فقط صالحة.",
     "user.password": "كلمة المرور",
     "user.enter_a_password_for_this_account_leave": "أدخل كلمة مرور لهذا الحساب. اتركها فارغة لإنشاء حساب دون تسجيل دخول بكلمة مرور.",
+    "user.current_password": "كلمة المرور الحالية",
+    "errors.incorrect_current_password": "كلمة المرور الحالية غير صحيحة.",
     "user.new_password": "كلمة المرور الجديدة",
     "user.enter_the_replacement_password_saving_it_signs": "أدخل كلمة المرور البديلة. يؤدي حفظها إلى إنهاء تسجيلات الدخول الحالية.",
     "user.repeat_password": "تأكيد كلمة المرور",

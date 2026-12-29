@@ -86,6 +86,8 @@
     "user.changes_when_existing_sign_ins_are_invalidated": "משתנה כאשר הכניסות הקיימות מבוטלות. רק כניסות בגרסה הנוכחית נשארות תקפות.",
     "user.password": "סיסמה",
     "user.enter_a_password_for_this_account_leave": "הזינו סיסמה לחשבון זה. השאירו ריק כדי ליצור חשבון ללא כניסה בסיסמה.",
+    "user.current_password": "סיסמה נוכחית",
+    "errors.incorrect_current_password": "הסיסמה הנוכחית שגויה.",
     "user.new_password": "סיסמה חדשה",
     "user.enter_the_replacement_password_saving_it_signs": "הזינו את הסיסמה החלופית. שמירתה מסיימת את הכניסות הקיימות.",
     "user.repeat_password": "אימות סיסמה",

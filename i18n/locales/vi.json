@@ -86,6 +86,8 @@
     "user.changes_when_existing_sign_ins_are_invalidated": "Thay đổi khi vô hiệu hóa các lần đăng nhập hiện có. Chỉ đăng nhập có phiên bản hiện tại còn hợp lệ.",
     "user.password": "Mật khẩu",
     "user.enter_a_password_for_this_account_leave": "Nhập mật khẩu cho tài khoản này. Để trống để tạo tài khoản không có đăng nhập bằng mật khẩu.",
+    "user.current_password": "Mật khẩu hiện tại",
+    "errors.incorrect_current_password": "Mật khẩu hiện tại không đúng.",
     "user.new_password": "Mật khẩu mới",
     "user.enter_the_replacement_password_saving_it_signs": "Nhập mật khẩu thay thế. Lưu sẽ kết thúc các lần đăng nhập hiện có.",
     "user.repeat_password": "Nhập lại mật khẩu",

@@ -86,6 +86,8 @@
     "user.changes_when_existing_sign_ins_are_invalidated": "Spremeni se ob razveljavitvi obstoječih prijav. Veljavne ostanejo le prijave s trenutno različico.",
     "user.password": "Geslo",
     "user.enter_a_password_for_this_account_leave": "Vnesite geslo za ta račun. Pustite prazno, če želite ustvariti račun brez prijave z geslom.",
+    "user.current_password": "Trenutno geslo",
+    "errors.incorrect_current_password": "Trenutno geslo ni pravilno.",
     "user.new_password": "Novo geslo",
     "user.enter_the_replacement_password_saving_it_signs": "Vnesite nadomestno geslo. Shranjevanje konča obstoječe prijave.",
     "user.repeat_password": "Ponovite geslo",

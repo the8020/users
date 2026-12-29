@@ -86,6 +86,8 @@
     "user.changes_when_existing_sign_ins_are_invalidated": "Mění se při zneplatnění stávajících přihlášení. Platná zůstávají pouze přihlášení s aktuální verzí.",
     "user.password": "Heslo",
     "user.enter_a_password_for_this_account_leave": "Zadejte heslo účtu. Prázdná hodnota vytvoří účet bez přihlašování heslem.",
+    "user.current_password": "Současné heslo",
+    "errors.incorrect_current_password": "Současné heslo není správné.",
     "user.new_password": "Nové heslo",
     "user.enter_the_replacement_password_saving_it_signs": "Zadejte nové heslo. Jeho uložení ukončí stávající přihlášení.",
     "user.repeat_password": "Zopakovat heslo",

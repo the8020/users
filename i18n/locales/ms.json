@@ -86,6 +86,8 @@
     "user.changes_when_existing_sign_ins_are_invalidated": "Berubah apabila log masuk sedia ada dibatalkan. Hanya log masuk dengan versi semasa kekal sah.",
     "user.password": "Kata laluan",
     "user.enter_a_password_for_this_account_leave": "Masukkan kata laluan untuk akaun ini. Biarkan kosong untuk mencipta akaun tanpa log masuk kata laluan.",
+    "user.current_password": "Kata laluan semasa",
+    "errors.incorrect_current_password": "Kata laluan semasa salah.",
     "user.new_password": "Kata laluan baharu",
     "user.enter_the_replacement_password_saving_it_signs": "Masukkan kata laluan pengganti. Menyimpannya menamatkan log masuk sedia ada.",
     "user.repeat_password": "Ulang kata laluan",

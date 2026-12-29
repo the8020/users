@@ -86,6 +86,8 @@
     "user.changes_when_existing_sign_ins_are_invalidated": "Verandert wanneer bestaande aanmeldingen ongeldig worden gemaakt. Alleen aanmeldingen met de huidige versie blijven geldig.",
     "user.password": "Wachtwoord",
     "user.enter_a_password_for_this_account_leave": "Voer een wachtwoord voor dit account in. Laat leeg om een account zonder wachtwoordaanmelding te maken.",
+    "user.current_password": "Huidig wachtwoord",
+    "errors.incorrect_current_password": "Het huidige wachtwoord is onjuist.",
     "user.new_password": "Nieuw wachtwoord",
     "user.enter_the_replacement_password_saving_it_signs": "Voer het vervangende wachtwoord in. Opslaan beëindigt bestaande aanmeldingen.",
     "user.repeat_password": "Wachtwoord herhalen",

@@ -86,6 +86,8 @@
     "user.changes_when_existing_sign_ins_are_invalidated": "A meglévő bejelentkezések érvénytelenítésekor változik. Csak az aktuális verziójú bejelentkezések maradnak érvényesek.",
     "user.password": "Jelszó",
     "user.enter_a_password_for_this_account_leave": "Adjon meg jelszót a fiókhoz. Üresen hagyva jelszavas bejelentkezés nélküli fiók jön létre.",
+    "user.current_password": "Jelenlegi jelszó",
+    "errors.incorrect_current_password": "A jelenlegi jelszó helytelen.",
     "user.new_password": "Új jelszó",
     "user.enter_the_replacement_password_saving_it_signs": "Adja meg az új jelszót. Mentése megszünteti a meglévő bejelentkezéseket.",
     "user.repeat_password": "Jelszó ismétlése",

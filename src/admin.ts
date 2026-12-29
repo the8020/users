@@ -3,7 +3,7 @@ import { msg as messageSymbol } from "/p/the8020/users/i18n/messages.ts";
 import { db, type Selectable, sql } from "/p/the8020/db/mod.ts";
 import type { Database } from "/p/the8020/db/types.ts";
 import { AdminCommandError, kernel } from "@the8020/kernel";
-import { hashPassword } from "./password.ts";
+import { hashPassword, verifyPassword } from "./password.ts";
 import type { Kysely, Transaction } from "/p/the8020/db/kysely.ts";
 import Sessions from "../tables/sessions.ts";
 import Certificates from "../tables/certificates.ts";
@@ -347,24 +347,58 @@ export async function disable(username: string) {
   });
 }
 
-export async function setPassword(username: string, password: string) {
-  if (
-    !context.authenticated || context.username !== username || password === ""
-  ) {
+export async function setPassword(
+  username: string,
+  password: string,
+  currentPassword = "",
+) {
+  const own = context.authenticated && context.username === username;
+  if (!own || password === "") {
     await requirePermission("the8020.users.user.password", username);
+  }
+  let expected: string | undefined;
+  if (own) {
+    const account = await db.selectFrom(Users.table).select(Users.passwordHash)
+      .where(Users.username, "=", username).executeTakeFirst();
+    if (
+      !account || (account.passwordHash !== "" &&
+        !await verifyPassword(username, account.passwordHash, currentPassword))
+    ) {
+      throw new AdminCommandError({
+        code: "invalid_arguments",
+        message: await resolveMessage(
+          messageSymbol("errors.incorrect_current_password"),
+        ),
+      });
+    }
+    expected = account.passwordHash;
   }
   const passwordHash = password === ""
     ? ""
     : await hashPassword(username, password);
   return await update(username, true, async (transaction) => {
-    const result = await transaction.updateTable(Users.table)
-      .set({
-        passwordHash,
-        authVersion: sql<number>`${sql.ref(Users.authVersion)} + 1`,
-        updatedAt: new Date(),
-      })
-      .where(Users.username, "=", username)
-      .executeTakeFirst();
+    // A concurrent replacement must invalidate this proof, including first setup.
+    let write = transaction.updateTable(Users.table).where(
+      Users.username,
+      "=",
+      username,
+    );
+    if (expected !== undefined) {
+      write = write.where(Users.passwordHash, "=", expected);
+    }
+    const result = await write.set({
+      passwordHash,
+      authVersion: sql<number>`${sql.ref(Users.authVersion)} + 1`,
+      updatedAt: new Date(),
+    }).executeTakeFirst();
+    if (own && result.numUpdatedRows === 0n) {
+      throw new AdminCommandError({
+        code: "conflict",
+        message: await resolveMessage(
+          messageSymbol("errors.incorrect_current_password"),
+        ),
+      });
+    }
     return result.numUpdatedRows;
   });
 }

@@ -86,6 +86,8 @@
     "user.changes_when_existing_sign_ins_are_invalidated": "เปลี่ยนเมื่อเพิกถอนการเข้าสู่ระบบเดิม เฉพาะการเข้าสู่ระบบที่มีรุ่นปัจจุบันยังใช้ได้",
     "user.password": "รหัสผ่าน",
     "user.enter_a_password_for_this_account_leave": "ป้อนรหัสผ่านสำหรับบัญชีนี้ เว้นว่างเพื่อสร้างบัญชีที่ไม่เข้าสู่ระบบด้วยรหัสผ่าน",
+    "user.current_password": "รหัสผ่านปัจจุบัน",
+    "errors.incorrect_current_password": "รหัสผ่านปัจจุบันไม่ถูกต้อง",
     "user.new_password": "รหัสผ่านใหม่",
     "user.enter_the_replacement_password_saving_it_signs": "ป้อนรหัสผ่านแทนที่ การบันทึกจะออกจากการเข้าสู่ระบบเดิม",
     "user.repeat_password": "ป้อนรหัสผ่านซ้ำ",

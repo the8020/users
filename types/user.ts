@@ -102,6 +102,7 @@ export const accountInfo = z.object({
     label: msg("user.password"),
     description: msg("user.enter_a_password_for_this_account_leave"),
   }),
+  currentPassword: field(z.string(), { label: msg("user.current_password") }),
   newPassword: field(z.string(), {
     label: msg("user.new_password"),
     description: msg("user.enter_the_replacement_password_saving_it_signs"),

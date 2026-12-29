@@ -30,7 +30,11 @@ Parent DOX: [users DOX](../AGENTS.md).
 - `add` accepts an optional full name; `updateDetails` validates the shared
   profile schema and updates details/timestamp without changing authentication
   version or sessions. Both administration and self-service reuse `setPassword`
-  for hashing and session invalidation.
+  for hashing and session invalidation. An authenticated self-target must verify
+  any existing password, even from administration. Match the exact observed
+  verifier (including empty for first setup) in the write before revoking
+  sessions. Other targets and all removals require password authority; the
+  explicit recovery transaction is separate.
 - HTTP token, Basic, and certificate policy run directly in the existing target
   Worker through `authenticate`. The hook calls the shared account/session
   functions, consumes password via `kernel.execution.secret`, and returns a

@@ -86,6 +86,8 @@
     "user.changes_when_existing_sign_ins_are_invalidated": "मौजूदा साइन-इन अमान्य होने पर बदलता है। केवल वर्तमान संस्करण वाले साइन-इन मान्य रहते हैं।",
     "user.password": "पासवर्ड",
     "user.enter_a_password_for_this_account_leave": "इस खाते का पासवर्ड दर्ज करें। बिना पासवर्ड साइन-इन वाला खाता बनाने के लिए खाली छोड़ें।",
+    "user.current_password": "वर्तमान पासवर्ड",
+    "errors.incorrect_current_password": "वर्तमान पासवर्ड गलत है।",
     "user.new_password": "नया पासवर्ड",
     "user.enter_the_replacement_password_saving_it_signs": "नया पासवर्ड दर्ज करें। सहेजने से मौजूदा साइन-इन समाप्त होते हैं।",
     "user.repeat_password": "पासवर्ड दोहराएँ",

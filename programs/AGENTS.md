@@ -33,6 +33,9 @@ Parent DOX: [users DOX](../AGENTS.md).
 - `my-account-status` is the data program of the Home My account tile: empty
   unless the signed-in user's first-expiring certificate has under 30 days left.
 
+- `set-password` takes the replacement from `password` and passes the optional
+  `current-password` secure input to the shared self-target check. Neither
+  password comes from positional arguments.
 - `reset-passwords` requires exactly `<recovery-username> --confirm` and the
   existing execution-local `password` secure input. It delegates the complete
   transaction to `src/admin.ts`; no startup migration or plaintext argv exists.

@@ -174,9 +174,10 @@ below.
   the authenticated user's own account; `list()` and the all-users session list
   keep only viewable accounts plus the user's own, through auth's unaudited
   `filter`. Results returned after an authorized mutation are not checked again.
-  Authenticated users may edit their own profile, replace their own password,
-  and revoke their own sign-ins. Enablement, deletion, and password removal
-  require explicit authority; system execution bypasses checks in auth.
+  Authenticated users may edit their own profile, set a first password, replace
+  their own password with current-password proof, and revoke their own sign-ins.
+  Enablement, deletion, and password removal require explicit authority; system
+  execution bypasses checks in auth.
 - Creating an account does not create a role. Deletion removes only this
   package's account, certificate, and authentication-session records. After
   commit, publish `users.deleted` with `{ username }`; other packages subscribe

@@ -86,6 +86,8 @@
     "user.changes_when_existing_sign_ins_are_invalidated": "使現有登入失效時會更改。只有目前版本的登入保持有效。",
     "user.password": "密碼",
     "user.enter_a_password_for_this_account_leave": "輸入此帳戶的密碼。留空將建立無法透過密碼登入的帳戶。",
+    "user.current_password": "目前的密碼",
+    "errors.incorrect_current_password": "目前的密碼不正確。",
     "user.new_password": "新密碼",
     "user.enter_the_replacement_password_saving_it_signs": "輸入取代密碼。儲存後會登出現有登入。",
     "user.repeat_password": "重複密碼",

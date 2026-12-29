@@ -86,6 +86,8 @@
     "user.changes_when_existing_sign_ins_are_invalidated": "Nagbabago kapag pinawalang-bisa ang kasalukuyang mga sign-in. Mga sign-in na may kasalukuyang bersyon lang ang mananatiling valid.",
     "user.password": "Password",
     "user.enter_a_password_for_this_account_leave": "Maglagay ng password para sa account na ito. Iwang blangko para gumawa ng account na walang password sign-in.",
+    "user.current_password": "Kasalukuyang password",
+    "errors.incorrect_current_password": "Mali ang kasalukuyang password.",
     "user.new_password": "Bagong password",
     "user.enter_the_replacement_password_saving_it_signs": "Ilagay ang kapalit na password. Ila-log out ng pag-save ang mga kasalukuyang sign-in.",
     "user.repeat_password": "Ulitin ang password",

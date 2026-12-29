@@ -14,6 +14,16 @@ Deno.test("account reads require view except for the user's own account", async 
     });
     fixture.asUser("alice");
     await assertRejects(
+      () => users.setPassword("bob", "not-allowed"),
+      Error,
+      "Permission denied",
+    );
+    await assertRejects(
+      () => users.setPassword("alice", ""),
+      Error,
+      "Permission denied",
+    );
+    await assertRejects(
       () => users.resetPasswords("alice", "synthetic-reset-input"),
       Error,
       "Permission denied",

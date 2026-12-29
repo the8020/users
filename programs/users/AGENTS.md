@@ -43,6 +43,10 @@ Parent DOX: [users/programs DOX](../AGENTS.md).
 - Password forms begin empty and clear submitted values after success/failure.
   Never load stored hashes or passwords. Creating a passwordless account remains
   supported; removing a password, disabling, and deleting require confirmation.
+- For an existing own password, show Current password in either entrypoint.
+  Supply the target username only as password-manager context; disable value
+  help on the change form. On save, retain the message-center notification and
+  show success on the next account detail, not as permanent password history.
 - Read sign-ins with the username filter at the query boundary. Open sessions
   calls the owning UUI program with that username.
 - Sign-ins show username/token type and local/remote access; revocation is

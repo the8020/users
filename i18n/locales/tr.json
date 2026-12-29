@@ -86,6 +86,8 @@
     "user.changes_when_existing_sign_ins_are_invalidated": "Mevcut girişler geçersiz kılındığında değişir. Yalnızca geçerli sürümdeki girişler geçerliliğini korur.",
     "user.password": "Parola",
     "user.enter_a_password_for_this_account_leave": "Bu hesap için parola girin. Parolayla giriş yapılamayan bir hesap oluşturmak için boş bırakın.",
+    "user.current_password": "Mevcut parola",
+    "errors.incorrect_current_password": "Mevcut parola yanlış.",
     "user.new_password": "Yeni parola",
     "user.enter_the_replacement_password_saving_it_signs": "Yeni parolayı girin. Kaydedildiğinde mevcut girişler sonlandırılır.",
     "user.repeat_password": "Parolayı tekrar girin",

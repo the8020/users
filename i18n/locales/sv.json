@@ -86,6 +86,8 @@
     "user.changes_when_existing_sign_ins_are_invalidated": "Ändras när befintliga inloggningar ogiltigförklaras. Endast inloggningar med aktuell version förblir giltiga.",
     "user.password": "Lösenord",
     "user.enter_a_password_for_this_account_leave": "Ange ett lösenord för kontot. Lämna tomt för att skapa ett konto utan lösenordsinloggning.",
+    "user.current_password": "Nuvarande lösenord",
+    "errors.incorrect_current_password": "Det nuvarande lösenordet är felaktigt.",
     "user.new_password": "Nytt lösenord",
     "user.enter_the_replacement_password_saving_it_signs": "Ange det nya lösenordet. När det sparas avslutas befintliga inloggningar.",
     "user.repeat_password": "Upprepa lösenord",

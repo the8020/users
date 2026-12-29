@@ -86,6 +86,8 @@
     "user.changes_when_existing_sign_ins_are_invalidated": "Se schimbă când autentificările existente sunt invalidate. Numai autentificările cu versiunea curentă rămân valabile.",
     "user.password": "Parolă",
     "user.enter_a_password_for_this_account_leave": "Introduceți o parolă pentru acest cont. Lăsați gol pentru a crea un cont fără autentificare cu parolă.",
+    "user.current_password": "Parola actuală",
+    "errors.incorrect_current_password": "Parola actuală este incorectă.",
     "user.new_password": "Parolă nouă",
     "user.enter_the_replacement_password_saving_it_signs": "Introduceți parola de înlocuire. Salvarea ei încheie autentificările existente.",
     "user.repeat_password": "Repetă parola",

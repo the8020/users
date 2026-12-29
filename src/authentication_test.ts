@@ -156,6 +156,7 @@ function fixtureDigest(input: Record<string, unknown>): string {
 Deno.test("users own login, session eligibility, revocation, and stale-cookie logout", async () => {
   const database = new DatabaseSync(":memory:");
   let testUsername = "system";
+  let beforeDigest: (() => void) | undefined;
   const restoreContext = installContextProvider(
     () => ({ username: testUsername, authenticated: true } as ExecutionContext),
   );
@@ -220,6 +221,7 @@ Deno.test("users own login, session eligibility, revocation, and stale-cookie lo
         });
       }
       if (input.operation === "crypto.password.digest") {
+        beforeDigest?.();
         return Promise.resolve({
           success: true,
           result: { digest: fixtureDigest(data) },
@@ -275,7 +277,9 @@ Deno.test("users own login, session eligibility, revocation, and stale-cookie lo
     headers: { cookie: "the8020_auth_sys-aaaaaaaaaa=stale" },
   });
   let hookPassword = "correct horse";
-  globals[kernelSecretSymbol] = () => hookPassword;
+  let currentPassword: string | undefined;
+  globals[kernelSecretSymbol] = (name: string) =>
+    name === "current-password" ? currentPassword : hookPassword;
   const hook = async (
     input: Parameters<typeof users.authenticate>[1],
     expected: string | number,
@@ -651,7 +655,51 @@ Deno.test("users own login, session eligibility, revocation, and stale-cookie lo
       username: "alice",
       password: "correct horse",
     });
-    await admin.setPassword("alice", "updated password");
+    testUsername = "alice";
+    const setPassword =
+      (await import("../programs/set-password/program.ts")).default;
+    hookPassword = "updated password";
+    await assertRejects(
+      () => setPassword("alice", "correct horse"),
+      Error,
+      "Incorrect current password.",
+    );
+    currentPassword = "wrong";
+    await assertRejects(
+      () => setPassword("alice"),
+      Error,
+      "Incorrect current password.",
+    );
+    assertEquals(
+      (await users.validateSession(tokens.get(beforeReset.token!)!))?.username,
+      "alice",
+    );
+    // A competing verifier write after the read must invalidate this attempt.
+    const replacement = await hashPassword("alice", "correct horse");
+    beforeDigest = () => {
+      beforeDigest = undefined;
+      database.prepare(
+        "UPDATE the8020__users__users SET passwordHash = ? WHERE username = 'alice'",
+      ).run(replacement);
+    };
+    currentPassword = "correct horse";
+    await assertRejects(
+      () => setPassword("alice"),
+      Error,
+      "Incorrect current password.",
+    );
+    assertEquals(
+      (await users.validateSession(tokens.get(beforeReset.token!)!))?.username,
+      "alice",
+    );
+    await setPassword("alice");
+    currentPassword = undefined;
+    await assertRejects(
+      () => admin.setPassword("alice", "ignored", "correct horse"),
+      Error,
+      "Incorrect current password.",
+    );
+    testUsername = "system";
     assertEquals(
       await users.validateSession(tokens.get(beforeReset.token!)!),
       undefined,

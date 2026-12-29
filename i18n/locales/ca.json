@@ -86,6 +86,8 @@
     "user.changes_when_existing_sign_ins_are_invalidated": "Canvia quan s'invaliden els accessos existents. Només continuen sent vàlids els accessos amb la versió actual.",
     "user.password": "Contrasenya",
     "user.enter_a_password_for_this_account_leave": "Introdueix una contrasenya per a aquest compte. Deixa-ho en blanc per crear un compte sense accés amb contrasenya.",
+    "user.current_password": "Contrasenya actual",
+    "errors.incorrect_current_password": "La contrasenya actual és incorrecta.",
     "user.new_password": "Contrasenya nova",
     "user.enter_the_replacement_password_saving_it_signs": "Introdueix la contrasenya de reemplaçament. En desar-la es tanquen els accessos existents.",
     "user.repeat_password": "Repeteix la contrasenya",

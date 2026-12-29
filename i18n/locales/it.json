@@ -86,6 +86,8 @@
     "user.changes_when_existing_sign_ins_are_invalidated": "Cambia quando gli accessi esistenti vengono invalidati. Restano validi solo gli accessi con la versione corrente.",
     "user.password": "Password",
     "user.enter_a_password_for_this_account_leave": "Inserisci una password per questo account. Lascia vuoto per creare un account senza accesso con password.",
+    "user.current_password": "Password attuale",
+    "errors.incorrect_current_password": "La password attuale non è corretta.",
     "user.new_password": "Nuova password",
     "user.enter_the_replacement_password_saving_it_signs": "Inserisci la password sostitutiva. Il salvataggio termina gli accessi esistenti.",
     "user.repeat_password": "Ripeti password",

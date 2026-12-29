@@ -11,6 +11,7 @@ import {
   sendMessage,
   z,
 } from "/p/the8020/uui/mod.ts";
+import { currentUser } from "../../mod.ts";
 import * as accounts from "../../src/admin.ts";
 import {
   CERTIFICATE_URGENT_DAYS,
@@ -117,6 +118,7 @@ export async function userDetail(
   selfService = false,
 ): Promise<void> {
   let model: Model<z.infer<typeof Account>> | undefined;
+  let passwordUpdated = false;
   let warned = false;
   while (true) {
     let user: User;
@@ -163,6 +165,9 @@ export async function userDetail(
       title: selfService
         ? localizedText(msg("program.my_account"))
         : localizedText(msg("ui.user_name", { name })),
+      description: passwordUpdated
+        ? msg("program.password_updated")
+        : undefined,
       schema: Account,
       model,
       controls: [
@@ -228,13 +233,16 @@ export async function userDetail(
         ],
       },
     });
+    passwordUpdated = false;
     if (event.action === BACK_EVENT) return;
     try {
       if (event.action === "edit") {
         await presentModal(() => editDetails(user, !selfService));
       }
       if (event.action === "password") {
-        await presentModal(() => changePassword(user, !selfService));
+        passwordUpdated = await presentModal(() =>
+          changePassword(user, !selfService)
+        );
       }
       if (!selfService && event.action === "enabled") {
         if (
@@ -403,8 +411,17 @@ async function createUser(): Promise<string | undefined> {
   }
 }
 
-async function changePassword(user: User, allowRemoval = true): Promise<void> {
+async function changePassword(
+  user: User,
+  allowRemoval = true,
+): Promise<boolean> {
+  const needsCurrent = user.has_password &&
+    currentUser()?.username === user.username;
   const Screen = z.object({
+    currentPassword: field(accountInfo.shape.currentPassword, {
+      control: "password",
+      length: "long",
+    }),
     password: field(accountInfo.shape.newPassword, {
       control: "password",
       length: "long",
@@ -414,7 +431,11 @@ async function changePassword(user: User, allowRemoval = true): Promise<void> {
       length: "long",
     }),
   });
-  const model = new Model({ password: "", confirmation: "" });
+  const model = new Model({
+    currentPassword: "",
+    password: "",
+    confirmation: "",
+  });
   while (true) {
     const event = await callScreen({
       id: "user-password",
@@ -422,7 +443,27 @@ async function changePassword(user: User, allowRemoval = true): Promise<void> {
       schema: Screen,
       model,
       description: msg("program.changing_the_password_signs_out_existing_sign"),
-      controls: [{ bind: "password" }, { bind: "confirmation" }],
+      controls: [
+        ...(needsCurrent
+          ? [{
+            bind: "currentPassword",
+            fieldHelp: false,
+            passwordUsername: user.username,
+            autocomplete: "current-password" as const,
+          }]
+          : []),
+        {
+          bind: "password",
+          fieldHelp: false,
+          passwordUsername: needsCurrent ? undefined : user.username,
+          autocomplete: "new-password",
+        },
+        {
+          bind: "confirmation",
+          fieldHelp: false,
+          autocomplete: "new-password",
+        },
+      ],
       header: {
         actions: [
           { id: "save", label: msg("program.save_password"), kind: "primary" },
@@ -436,11 +477,8 @@ async function changePassword(user: User, allowRemoval = true): Promise<void> {
         ],
       },
     });
-    if (event.action === BACK_EVENT) {
-      model.data.password = model.data.confirmation = "";
-      return;
-    }
     try {
+      if (event.action === BACK_EVENT) return false;
       if (allowRemoval && event.action === "remove") {
         if (
           !await confirm(
@@ -457,9 +495,13 @@ async function changePassword(user: User, allowRemoval = true): Promise<void> {
             localizedText(msg("ui.remove_password")),
           )
         ) continue;
-        await accounts.setPassword(user.username, "");
+        await accounts.setPassword(
+          user.username,
+          "",
+          model.data.currentPassword,
+        );
         sendMessage(localizedText(msg("program.password_removed")), "success");
-        return;
+        return false;
       }
       if (event.action !== "save") continue;
       if (!model.data.password) {
@@ -468,12 +510,17 @@ async function changePassword(user: User, allowRemoval = true): Promise<void> {
       if (model.data.password !== model.data.confirmation) {
         throw new Error(localizedText(msg("ui.the_passwords_do_not_match")));
       }
-      await accounts.setPassword(user.username, model.data.password);
+      await accounts.setPassword(
+        user.username,
+        model.data.password,
+        model.data.currentPassword,
+      );
       sendMessage(localizedText(msg("program.password_updated")), "success");
-      return;
+      return true;
     } catch (error) {
       showError(error);
     } finally {
+      model.data.currentPassword = "";
       model.data.password = model.data.confirmation = "";
     }
   }

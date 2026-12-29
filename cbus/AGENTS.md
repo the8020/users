@@ -17,6 +17,11 @@ Parent DOX: [users DOX](../AGENTS.md).
 - Keep declarations flat. Filenames do not define command identity, and
   duplicate public names are invalid.
 
+- `users.set-password` retains the secure replacement prompt. Authenticated
+  self-targets with an existing password also need the `current-password` secure
+  input (`--current-password-stdin`); do not put credentials in argv. Setting
+  another user's password requires authority, not their old password.
+
 ## Explicit password transition and recovery
 
 - This procedure is prepared for the incompatible v1 HMAC transition; it does

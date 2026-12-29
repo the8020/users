@@ -86,6 +86,8 @@
     "user.changes_when_existing_sign_ins_are_invalidated": "Mainās, kad esošās pieteikšanās tiek padarītas nederīgas. Derīgas paliek tikai pieteikšanās ar pašreizējo versiju.",
     "user.password": "Parole",
     "user.enter_a_password_for_this_account_leave": "Ievadiet šī konta paroli. Atstājiet tukšu, lai izveidotu kontu bez pieteikšanās ar paroli.",
+    "user.current_password": "Pašreizējā parole",
+    "errors.incorrect_current_password": "Pašreizējā parole nav pareiza.",
     "user.new_password": "Jaunā parole",
     "user.enter_the_replacement_password_saving_it_signs": "Ievadiet aizstājošo paroli. Tās saglabāšana izbeidz esošās pieteikšanās.",
     "user.repeat_password": "Atkārtojiet paroli",

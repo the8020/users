@@ -86,6 +86,8 @@
     "user.changes_when_existing_sign_ins_are_invalidated": "Αλλάζει όταν ακυρώνονται υπάρχουσες συνδέσεις. Παραμένουν έγκυρες μόνο όσες έχουν την τρέχουσα έκδοση.",
     "user.password": "Κωδικός πρόσβασης",
     "user.enter_a_password_for_this_account_leave": "Εισαγάγετε κωδικό για τον λογαριασμό. Αφήστε κενό για δημιουργία λογαριασμού χωρίς είσοδο με κωδικό.",
+    "user.current_password": "Τρέχων κωδικός πρόσβασης",
+    "errors.incorrect_current_password": "Ο τρέχων κωδικός πρόσβασης είναι λανθασμένος.",
     "user.new_password": "Νέος κωδικός",
     "user.enter_the_replacement_password_saving_it_signs": "Εισαγάγετε τον νέο κωδικό. Η αποθήκευση τερματίζει τις υπάρχουσες συνδέσεις.",
     "user.repeat_password": "Επανάληψη κωδικού",
