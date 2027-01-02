@@ -161,8 +161,10 @@ below.
 
 - Users owns nullable account language preference and `language.ts` reads it
   without changing execution eligibility. Missing preferences use the system
-  default. Profile editing affects future sessions/service calls; it does not
-  update existing UUI sessions or authentication versions.
+  default. My account shows the language; changing it there restarts the current
+  UUI session in that language (`restartInLanguage`, which also updates the
+  browser choice). Administration edits affect only future sessions and service
+  calls; neither changes authentication versions.
 
 - Account mutations enforce `users.user.*` permissions in `src/admin.ts`.
 - `declarations/auth-roles.toml` declares the platform roles, synchronized by

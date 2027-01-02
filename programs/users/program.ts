@@ -1,4 +1,7 @@
-import { text as localizedText } from "/p/the8020/i18n/mod.ts";
+import {
+  getConfiguration,
+  text as localizedText,
+} from "/p/the8020/i18n/mod.ts";
 import { msg } from "/p/the8020/users/i18n/messages.ts";
 import {
   BACK_EVENT,
@@ -8,6 +11,7 @@ import {
   Model,
   presentModal,
   presentPage,
+  restartInLanguage,
   sendMessage,
   z,
 } from "/p/the8020/uui/mod.ts";
@@ -39,6 +43,11 @@ const Account = UserRow.pick({
   activeSessions: true,
 }).extend({
   username: field(username, { readOnly: true }),
+  // Native name of the preferred language; empty uses the system default.
+  language: field(z.string(), {
+    label: msg("user.language"),
+    description: msg("user.the_default_language_for_new_sessions_and"),
+  }),
   certificate: field(z.string(), {
     label: msg("program.certificate"),
     description: msg(
@@ -150,11 +159,17 @@ export async function userDetail(
         "warning",
       );
     }
-    model ??= new Model({ ...summary(user), certificate });
-    Object.assign(model.data, summary(user), { certificate });
+    const language = user.language
+      ? (await getConfiguration()).languages.find((item) =>
+        item.code === user.language
+      )?.name ?? user.language
+      : "";
+    model ??= new Model({ ...summary(user), language, certificate });
+    Object.assign(model.data, summary(user), { language, certificate });
     const details = [
       "username",
       "fullName",
+      "language",
       "technical",
       "signIn",
       "activeSessions",
@@ -173,6 +188,7 @@ export async function userDetail(
       controls: [
         { id: "username", bind: "username", readOnly: true },
         { id: "fullName", bind: "fullName", readOnly: true, length: "long" },
+        { id: "language", bind: "language", readOnly: true, length: "short" },
         { id: "technical", bind: "technical", readOnly: true, length: "short" },
         { id: "signIn", bind: "signIn", readOnly: true, length: "short" },
         {
@@ -343,6 +359,11 @@ async function editDetails(user: User, administration = false): Promise<void> {
       await accounts.updateDetails(user.username, profile);
       if (administration && technical !== user.technical) {
         await accounts.setTechnical(user.username, technical);
+      }
+      // My account: a new language applies at once in a fresh session.
+      if (!administration && (profile.language ?? null) !== user.language) {
+        restartInLanguage(profile.language ?? "");
+        return;
       }
       sendMessage(localizedText(msg("program.user_details_saved")), "success");
       return;
